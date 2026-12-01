@@ -1,0 +1,147 @@
+name: Update Workshop Progress Dashboard
+
+on:
+  issues:
+    types: [opened, edited, deleted, closed, reopened]
+  workflow_dispatch:
+
+concurrency:
+  group: update-progress
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: read
+
+jobs:
+  build-dashboard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate PROGRESS.md
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - << 'EOF'
+          import json, os, re, urllib.request
+          from datetime import datetime, timezone
+
+          repo = os.environ["REPO"]
+          token = os.environ["GITHUB_TOKEN"]
+          headers = {
+              "Authorization": f"Bearer {token}",
+              "Accept": "application/vnd.github+json",
+              "User-Agent": "workshop-progress-bot",
+          }
+
+          issues = []
+          page = 1
+          while True:
+              url = f"https://api.github.com/repos/{repo}/issues?state=open&per_page=100&page={page}"
+              req = urllib.request.Request(url, headers=headers)
+              with urllib.request.urlopen(req) as resp:
+                  batch = json.loads(resp.read().decode("utf-8"))
+              if not batch:
+                  break
+              issues.extend(i for i in batch if "pull_request" not in i)
+              if len(batch) < 100:
+                  break
+              page += 1
+
+          rows = []
+          buckets = {
+              "Completed (100%)": 0,
+              "Almost Done (75-99%)": 0,
+              "In Progress (25-74%)": 0,
+              "Just Started (0-24%)": 0,
+          }
+
+          for issue in issues:
+              body = issue.get("body") or ""
+              sections = re.split(r"(?m)^###\s+", body)
+
+              name = issue["title"].replace(" - Git Workshop", "").strip()
+              total_q = 0
+              answered_q = 0
+
+              for sec in sections[1:]:
+                  lines = sec.splitlines()
+                  if not lines:
+                      continue
+                  heading = lines[0].strip()
+                  content = "\n".join(lines[1:]).strip()
+
+                  if heading == "Full Name" and content and content != "_No response_":
+                      name = content.splitlines()[0].strip()
+                  elif heading.startswith("[Ex ") or heading.startswith("[Final]"):
+                      total_q += 1
+                      cleaned = re.sub(r"```[a-zA-Z]*", "", content).strip()
+                      if cleaned and cleaned != "_No response_":
+                          answered_q += 1
+
+              checked = len(re.findall(r"(?m)^-\s+\[[xX]\]", body))
+              unchecked = len(re.findall(r"(?m)^-\s+\[\s\]", body))
+              total_checks = checked + unchecked
+
+              if total_q > 0:
+                  pct = round((answered_q / total_q) * 100)
+              elif total_checks > 0:
+                  pct = round((checked / total_checks) * 100)
+              else:
+                  pct = 0
+
+              if pct == 100:
+                  buckets["Completed (100%)"] += 1
+              elif pct >= 75:
+                  buckets["Almost Done (75-99%)"] += 1
+              elif pct >= 25:
+                  buckets["In Progress (25-74%)"] += 1
+              else:
+                  buckets["Just Started (0-24%)"] += 1
+
+              filled = round(pct / 10)
+              bar = "🟩" * filled + "⬜" * (10 - filled)
+              rows.append((pct, name, f"{checked}/{total_checks}", f"{answered_q}/{total_q}", bar, issue["html_url"]))
+
+          rows.sort(key=lambda r: (-r[0], r[1].lower()))
+          now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+          avg = round(sum(r[0] for r in rows) / len(rows)) if rows else 0
+
+          out = [
+              "# Git & GitHub Workshop — Live Progress Dashboard",
+              "",
+              f"**Last updated:** {now} | **Total Students:** {len(rows)} | **Class Average:** {avg}%",
+              "",
+          ]
+
+          if rows:
+              out.append("```mermaid")
+              out.append("pie showData")
+              out.append("    title Class Completion Distribution")
+              for label, count in buckets.items():
+                  if count > 0:
+                      out.append(f'    "{label}" : {count}')
+              out.append("```")
+              out.append("")
+              out.append("| Student | Exercises Checked | Questions Answered | Progress | % | Submission |")
+              out.append("|---|---:|---:|---|---:|---|")
+              for pct, name, chk, ans, bar, link in rows:
+                  safe_name = name.replace("|", "-")
+                  out.append(f"| {safe_name} | {chk} | {ans} | {bar} | **{pct}%** | [View Issue]({link}) |")
+          else:
+              out.append("_No student submissions yet._")
+
+          with open("PROGRESS.md", "w", encoding="utf-8") as f:
+              f.write("\n".join(out) + "\n")
+          EOF
+
+      - name: Commit and push PROGRESS.md
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add PROGRESS.md
+          git diff --staged --quiet || git commit -m "Update live workshop progress dashboard"
+          git push
