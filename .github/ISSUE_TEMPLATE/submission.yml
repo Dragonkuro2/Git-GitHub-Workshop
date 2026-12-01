@@ -1,205 +1,250 @@
 name: Workshop Submission
-description: Check off each step and record the exact Git commands you used
+description: Answer each exercise step by step in its own field
 title: "[Full Name] - Git Workshop"
 labels: ["submission"]
 body:
   - type: markdown
     attributes:
-      value: "Fill in your **Full Name** and click **Submit new issue** at the start of class to activate your live checklist, or fill in all boxes as you complete each exercise."
+      value: "**Instructions:** Keep this tab open during the workshop. Fill in each question as you go, check off completed exercises at the top, and click **Submit new issue** at the end of class."
 
   - type: input
     id: full-name
     attributes:
       label: "Full Name"
-      placeholder: "e.g., Firstname Lastname"
+      placeholder: "Firstname Lastname"
     validations:
       required: true
 
+  - type: checkboxes
+    id: progress
+    attributes:
+      label: "Overall Progress (Check each exercise once finished)"
+      options:
+        - label: "Exercise 0: One-Time Setup"
+        - label: "Exercise 1: Clone a Repo (Remote to Local)"
+        - label: "Exercise 2: Push a Local Project (Local to Remote)"
+        - label: "Exercise 3: Branching & Merging"
+        - label: "Exercise 4: Pulling Remote Changes"
+        - label: "Exercise 5: Resolving a Merge Conflict"
+        - label: "Exercise 6: Pull Requests (Team Workflow)"
+
+  # ==================== EXERCISE 0 ====================
+  - type: markdown
+    attributes:
+      value: |
+        ---
+        ## Exercise 0: One-Time Setup
+
   - type: input
-    id: github-url
+    id: ex0-q1
     attributes:
-      label: "GitHub Profile URL"
-      placeholder: "https://github.com/your-username"
+      label: "[Ex 0 - Q1] Command used to check Git version (and its output)"
+      placeholder: "Write the command and version shown..."
 
-  - type: checkboxes
-    id: ex0-checks
+  - type: input
+    id: ex0-q2
     attributes:
-      label: "Exercise 0: One-Time Setup"
-      options:
-        - label: "Verified Git installation (**git --version**)"
-        - label: "Configured **user.name** and **user.email**"
+      label: "[Ex 0 - Q2] Command used to set your global user.name"
+      placeholder: "Write the exact command..."
 
-  - type: textarea
-    id: ex0-commands
+  - type: input
+    id: ex0-q3
     attributes:
-      label: "Exercise 0 — Exact commands used"
-      placeholder: |
-        git --version
-        git config --global user.name "..."
-        git config --global user.email "..."
-      render: bash
+      label: "[Ex 0 - Q3] Command used to set your global user.email"
+      placeholder: "Write the exact command..."
 
-  - type: checkboxes
-    id: ex1-checks
+  # ==================== EXERCISE 1 ====================
+  - type: markdown
     attributes:
-      label: "Exercise 1: Clone a Repo (Remote to Local)"
-      options:
-        - label: "Created **git-clone-practice** on GitHub with a README.md"
-        - label: "Cloned the repo locally"
-        - label: "Edited README.md and checked status"
-        - label: "Staged, committed, and pushed changes to GitHub"
+      value: |
+        ---
+        ## Exercise 1: Clone a Repo (Remote to Local)
 
   - type: input
     id: ex1-repo
     attributes:
-      label: "Exercise 1 — Repository Link"
+      label: "[Ex 1 - Repo] Link to your git-clone-practice repository"
       placeholder: "https://github.com/your-username/git-clone-practice"
 
   - type: input
     id: ex1-q1
     attributes:
-      label: "Exercise 1 (Q1) — What status did Git show for README.md before running git add?"
-      placeholder: "e.g., Changes not staged for commit (modified)"
+      label: "[Ex 1 - Q1] Command used to clone the repository locally"
+      placeholder: "Write the exact command..."
 
-  - type: textarea
-    id: ex1-commands
+  - type: input
+    id: ex1-q2
     attributes:
-      label: "Exercise 1 — Exact commands used"
-      placeholder: |
-        git clone ...
-        git status
-        git add ...
-        git commit -m "..."
-        git push
-      render: bash
+      label: "[Ex 1 - Q2] After editing README.md, what did git status show before git add?"
+      placeholder: "Write what your terminal displayed..."
 
-  - type: checkboxes
-    id: ex2-checks
+  - type: input
+    id: ex1-q3
     attributes:
-      label: "Exercise 2: Push a Local Project (Local to Remote)"
-      options:
-        - label: "Created **git-local-project** and initialized Git"
-        - label: "Created index.txt, staged, and made the initial commit"
-        - label: "Edited index.txt, checked **git diff**, and made a 2nd commit"
-        - label: "Linked to an empty GitHub repo and pushed"
+      label: "[Ex 1 - Q3] Command used to stage README.md"
+      placeholder: "Write the exact command..."
+
+  - type: input
+    id: ex1-q4
+    attributes:
+      label: "[Ex 1 - Q4] Command used to commit your change"
+      placeholder: "Write the exact command..."
+
+  - type: input
+    id: ex1-q5
+    attributes:
+      label: "[Ex 1 - Q5] Command used to push your change to GitHub"
+      placeholder: "Write the exact command..."
+
+  # ==================== EXERCISE 2 ====================
+  - type: markdown
+    attributes:
+      value: |
+        ---
+        ## Exercise 2: Push a Local Project (Local to Remote)
 
   - type: input
     id: ex2-repo
     attributes:
-      label: "Exercise 2 — Repository Link"
+      label: "[Ex 2 - Repo] Link to your git-local-project repository"
       placeholder: "https://github.com/your-username/git-local-project"
 
-  - type: textarea
-    id: ex2-commands
+  - type: input
+    id: ex2-q1
     attributes:
-      label: "Exercise 2 — Exact commands used"
-      placeholder: |
-        git init
-        git add ...
-        git commit -m "..."
-        git diff
-        git remote add origin ...
-        git push -u origin main
-      render: bash
+      label: "[Ex 2 - Q1] Command used to initialize Git in your local folder"
+      placeholder: "Write the exact command..."
 
-  - type: textarea
+  - type: input
     id: ex2-q2
     attributes:
-      label: "Exercise 2 (Q2) — Output of git log --oneline"
-      placeholder: "Paste your terminal output here"
+      label: "[Ex 2 - Q2] Command used to inspect the changes made to index.txt before the 2nd commit"
+      placeholder: "Write the exact command..."
+
+  - type: input
+    id: ex2-q3
+    attributes:
+      label: "[Ex 2 - Q3] Command used to link your local repo to GitHub (remote origin)"
+      placeholder: "Write the exact command..."
+
+  - type: input
+    id: ex2-q4
+    attributes:
+      label: "[Ex 2 - Q4] Command used to push your local main branch to GitHub for the first time"
+      placeholder: "Write the exact command..."
+
+  - type: textarea
+    id: ex2-q5
+    attributes:
+      label: "[Ex 2 - Q5] Output of git log --oneline"
+      placeholder: "Paste your terminal output here..."
       render: text
 
-  - type: checkboxes
-    id: ex3-checks
+  # ==================== EXERCISE 3 ====================
+  - type: markdown
     attributes:
-      label: "Exercise 3: Branching & Merging"
-      options:
-        - label: "Created and switched to branch **feature-notes**"
-        - label: "Created and committed notes.txt on **feature-notes**"
-        - label: "Switched back to **main** and checked folder contents"
-        - label: "Merged **feature-notes** into **main**, deleted the branch, and pushed"
+      value: |
+        ---
+        ## Exercise 3: Branching & Merging
+
+  - type: input
+    id: ex3-q1
+    attributes:
+      label: "[Ex 3 - Q1] Command used to create and switch to branch feature-notes"
+      placeholder: "Write the exact command..."
+
+  - type: input
+    id: ex3-q2
+    attributes:
+      label: "[Ex 3 - Q2] What happened to notes.txt in your folder when you switched back to main before merging?"
+      placeholder: "Write your observation..."
 
   - type: input
     id: ex3-q3
     attributes:
-      label: "Exercise 3 (Q3) — What happened to notes.txt when you switched back to main before merging?"
-      placeholder: "Write your observation here"
-
-  - type: textarea
-    id: ex3-commands
-    attributes:
-      label: "Exercise 3 — Exact commands used"
-      placeholder: |
-        git checkout -b ...
-        git add ...
-        git commit -m "..."
-        git checkout main
-        git merge ...
-        git branch -d ...
-      render: bash
-
-  - type: checkboxes
-    id: ex4-checks
-    attributes:
-      label: "Exercise 4: Pulling Remote Changes"
-      options:
-        - label: "Edited README.md directly on GitHub and committed"
-        - label: "Pulled remote changes locally and verified README.md"
+      label: "[Ex 3 - Q3] Command used to merge feature-notes into main"
+      placeholder: "Write the exact command..."
 
   - type: input
-    id: ex4-command
+    id: ex3-q4
     attributes:
-      label: "Exercise 4 — Exact command used to pull remote changes"
-      placeholder: "Type the exact command you ran"
+      label: "[Ex 3 - Q4] Command used to delete the merged branch feature-notes"
+      placeholder: "Write the exact command..."
 
-  - type: checkboxes
-    id: ex5-checks
+  # ==================== EXERCISE 4 ====================
+  - type: markdown
     attributes:
-      label: "Exercise 5: Resolving a Merge Conflict"
-      options:
-        - label: "Edited line 1 of README.md on GitHub and locally (without pulling)"
-        - label: "Triggered the merge conflict with **git pull**"
-        - label: "Removed conflict markers, kept the final text, committed, and pushed"
+      value: |
+        ---
+        ## Exercise 4: Pulling Remote Changes
 
   - type: input
-    id: ex5-q5
+    id: ex4-q1
     attributes:
-      label: "Exercise 5 (Q5) — Link to your conflict-resolution commit on GitHub"
+      label: "[Ex 4 - Q1] Command used to pull the GitHub edit down to your machine"
+      placeholder: "Write the exact command..."
+
+  # ==================== EXERCISE 5 ====================
+  - type: markdown
+    attributes:
+      value: |
+        ---
+        ## Exercise 5: Resolving a Merge Conflict
+
+  - type: input
+    id: ex5-q1
+    attributes:
+      label: "[Ex 5 - Q1] Which command triggered the merge conflict?"
+      placeholder: "Write the exact command..."
+
+  - type: input
+    id: ex5-q2
+    attributes:
+      label: "[Ex 5 - Q2] Commands used to finish the merge after fixing README.md"
+      placeholder: "Write the exact commands..."
+
+  - type: input
+    id: ex5-q3
+    attributes:
+      label: "[Ex 5 - Q3] Link to your conflict-resolution commit on GitHub"
       placeholder: "https://github.com/your-username/git-clone-practice/commit/..."
 
-  - type: textarea
-    id: ex5-commands
+  # ==================== EXERCISE 6 ====================
+  - type: markdown
     attributes:
-      label: "Exercise 5 — Exact commands used"
-      placeholder: |
-        git pull
-        git add README.md
-        git commit -m "..."
-        git push
-      render: bash
-
-  - type: checkboxes
-    id: ex6-checks
-    attributes:
-      label: "Exercise 6: Pull Requests (Team Workflow)"
-      options:
-        - label: "Created branch **update-readme**, committed a change, and pushed the branch"
-        - label: "Opened a Pull Request on GitHub and inspected the Files changed tab"
-        - label: "Merged the Pull Request and synced local **main**"
+      value: |
+        ---
+        ## Exercise 6: Pull Requests (Team Workflow)
 
   - type: input
-    id: ex6-pr
+    id: ex6-q1
     attributes:
-      label: "Exercise 6 — Pull Request Link"
+      label: "[Ex 6 - Q1] Command used to push the update-readme branch to GitHub"
+      placeholder: "Write the exact command..."
+
+  - type: input
+    id: ex6-q2
+    attributes:
+      label: "[Ex 6 - Q2] Link to your merged Pull Request on GitHub"
       placeholder: "https://github.com/your-username/git-clone-practice/pull/1"
 
-  - type: textarea
-    id: ex6-commands
+  - type: input
+    id: ex6-q3
     attributes:
-      label: "Exercise 6 — Exact commands used"
-      placeholder: |
-        git checkout -b ...
-        git push -u origin ...
-        git checkout main
-        git pull
+      label: "[Ex 6 - Q3] Commands used to switch back to main and sync after merging the PR"
+      placeholder: "Write the exact commands..."
+
+  # ==================== FINAL LOG ====================
+  - type: markdown
+    attributes:
+      value: |
+        ---
+        ## Final Verification
+
+  - type: textarea
+    id: final-history
+    attributes:
+      label: "[Final] Output of history | grep git"
+      description: "Run `history | grep git` in Git Bash (or `(Get-History).CommandLine | Select-String \"git\"` in PowerShell) and paste the output here."
+      placeholder: "Paste your terminal history here..."
       render: bash
