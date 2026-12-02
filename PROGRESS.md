@@ -1,14 +1,14 @@
 # Git & GitHub Workshop — Live Progress Dashboard
 
-**Last updated:** 2026-12-02 19:36 UTC | **Total Students:** 24 | **Class Average:** 79%
+**Last updated:** 2026-12-02 19:41 UTC | **Total Students:** 24 | **Class Average:** 83%
 
 ```mermaid
 pie showData
     title Class Completion Distribution
     "Completed (100%)" : 13
-    "Almost Done (75-99%)" : 6
+    "Almost Done (75-99%)" : 7
     "In Progress (25-74%)" : 1
-    "Just Started (0-24%)" : 4
+    "Just Started (0-24%)" : 3
 ```
 
 | Student | GitHub | Status | Exercises Checked | Questions Answered | Progress | % | Submission |
@@ -27,8 +27,9 @@ pie showData
 | Taha Ouhabi | @TahaOuhabi | Open | 7/7 | 27/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **100%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/35) |
 | Yassir Sbai | @amazingpnt | Open | 7/7 | 27/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **100%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/22) |
 | Malak oubaha | @malakoub1 | Open | 7/7 | 26/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **96%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/11) |
-| messaoud laaouaj | @Massoudlj | Closed | 0/7 | 26/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **96%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/38) |
+| messaoud laaouaj | @Massoudlj | Closed | 3/7 | 26/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **96%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/38) |
 | aziz outemou | @astucexpert | Closed | 7/7 | 25/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ | **93%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/39) |
+| Taleb Mouhamed | @MouhaameddT | Open | 7/7 | 25/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ | **93%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/37) |
 | saad ait mansour | @SaadAitMansour | Open | 7/7 | 23/27 | 🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜ | **85%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/28) |
 | Ali Elkhayatte | @AliElkhayatte1 | Open | 7/7 | 22/27 | 🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜ | **81%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/34) |
 | ASHRAF BEJJIH | @ASHRAF-BEJJIH | Closed | 6/7 | 22/27 | 🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜ | **81%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/29) |
@@ -36,4 +37,3 @@ pie showData
 | el kafaf walid | @crevola | Open | 1/7 | 6/27 | 🟩🟩⬜⬜⬜⬜⬜⬜⬜⬜ | **22%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/13) |
 | Labied Abderramane | @volomidor | Open | 1/7 | 3/27 | 🟩⬜⬜⬜⬜⬜⬜⬜⬜⬜ | **11%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/31) |
 | Cheikh Diouf | @Diouf02 | Open | 4/7 | 0/27 | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ | **0%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/8) |
-| Taleb Mouhamed | @MouhaameddT | Open | 0/7 | 0/27 | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ | **0%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/6) |
