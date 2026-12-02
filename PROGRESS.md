@@ -1,14 +1,14 @@
 # Git & GitHub Workshop — Live Progress Dashboard
 
-**Last updated:** 2026-12-02 19:45 UTC | **Total Students:** 24 | **Class Average:** 83%
+**Last updated:** 2026-12-02 20:10 UTC | **Total Students:** 24 | **Class Average:** 87%
 
 ```mermaid
 pie showData
     title Class Completion Distribution
-    "Completed (100%)" : 14
+    "Completed (100%)" : 15
     "Almost Done (75-99%)" : 6
     "In Progress (25-74%)" : 1
-    "Just Started (0-24%)" : 3
+    "Just Started (0-24%)" : 2
 ```
 
 | Student | GitHub | Status | Exercises Checked | Questions Answered | Progress | % | Submission |
@@ -16,6 +16,7 @@ pie showData
 | aymen ouarrak | @aymenzrahex | Open | 7/7 | 27/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **100%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/24) |
 | Ayoub eddahil | @Ayoubeddahil | Closed | 7/7 | 27/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **100%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/36) |
 | chaimae agga | @chaimaeagga | Open | 7/7 | 27/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **100%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/23) |
+| Cheikh Diouf | @Diouf02 | Open | 7/7 | 27/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **100%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/40) |
 | EL HASSANI MARIAM | @Mariam-elhassani | Open | 7/7 | 27/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **100%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/26) |
 | Hiba Yakoubi | @hibayakoubi0 | Open | 7/7 | 27/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **100%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/18) |
 | HOUDA AGOURRAM | @Houdaagourram | Open | 7/7 | 27/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **100%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/32) |
@@ -36,4 +37,3 @@ pie showData
 | ouargaf | @asmaeouargaf | Open | 2/7 | 8/27 | 🟩🟩🟩⬜⬜⬜⬜⬜⬜⬜ | **30%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/16) |
 | el kafaf walid | @crevola | Open | 1/7 | 6/27 | 🟩🟩⬜⬜⬜⬜⬜⬜⬜⬜ | **22%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/13) |
 | Labied Abderramane | @volomidor | Open | 1/7 | 3/27 | 🟩⬜⬜⬜⬜⬜⬜⬜⬜⬜ | **11%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/31) |
-| Cheikh Diouf | @Diouf02 | Open | 4/7 | 0/27 | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ | **0%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/8) |
