@@ -1,6 +1,6 @@
 # Git & GitHub Workshop — Live Progress Dashboard
 
-**Last updated:** 2026-12-02 19:43 UTC | **Total Students:** 24 | **Class Average:** 83%
+**Last updated:** 2026-12-02 19:44 UTC | **Total Students:** 24 | **Class Average:** 83%
 
 ```mermaid
 pie showData
@@ -22,7 +22,7 @@ pie showData
 | IMANE saadi | @imanesaadi941-hash | Open | 7/7 | 27/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **100%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/20) |
 | Kawtar Abbad | @kawtar2006 | Open | 7/7 | 27/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **100%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/17) |
 | Malak Abou-saoud | @malak-abou-saoud | Closed | 7/7 | 27/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **100%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/15) |
-| messaoud laaouaj | @Massoudlj | Closed | 3/7 | 27/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **100%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/38) |
+| messaoud laaouaj | @Massoudlj | Closed | 7/7 | 27/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **100%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/38) |
 | Nadia Bel mahjoub | @BelmahjoubNadia | Open | 7/7 | 27/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **100%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/19) |
 | Salma lmouiz | @salmadevlmouiz-cyber | Closed | 7/7 | 27/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **100%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/27) |
 | Taha Ouhabi | @TahaOuhabi | Open | 7/7 | 27/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **100%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/35) |
