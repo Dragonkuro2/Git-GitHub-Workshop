@@ -94,6 +94,8 @@ jobs:
               checked = len(re.findall(r"(?m)^-\s+\[[xX]\]", body))
               unchecked = len(re.findall(r"(?m)^-\s+\[\s\]", body))
               parsed.append({
+                  "number": issue.get("number", 0),
+                  "updated_at": issue.get("updated_at") or issue.get("created_at") or "",
                   "name": name,
                   "author": (issue.get("user") or {}).get("login", "unknown"),
                   "state": issue.get("state", "open").capitalize(),
@@ -109,14 +111,7 @@ jobs:
           )
           expected_q = question_counts.most_common(1)[0][0] if question_counts else 0
 
-          rows = []
-          buckets = {
-              "Completed (100%)": 0,
-              "Almost Done (75-99%)": 0,
-              "In Progress (25-74%)": 0,
-              "Just Started (0-24%)": 0,
-          }
-
+          best_by_author = {}
           for issue in parsed:
               denominator = (
                   max(expected_q, issue["total_q"])
@@ -146,6 +141,29 @@ jobs:
               if pct < MIN_PCT:
                   continue
 
+              rank = (pct, answered_q, issue["checked"], issue["updated_at"], issue["number"])
+              author_key = issue["author"].lower()
+              if author_key not in best_by_author or rank > best_by_author[author_key][0]:
+                  best_by_author[author_key] = (
+                      rank,
+                      pct,
+                      issue["name"],
+                      issue["author"],
+                      issue["state"],
+                      f"{issue['checked']}/{issue['total_checks']}",
+                      f"{answered_q}/{denominator}",
+                      issue["url"],
+                  )
+
+          rows = []
+          buckets = {
+              "Completed (100%)": 0,
+              "Almost Done (75-99%)": 0,
+              "In Progress (25-74%)": 0,
+              "Just Started (0-24%)": 0,
+          }
+
+          for _, pct, name, author, state, chk, ans, link in best_by_author.values():
               if pct == 100:
                   buckets["Completed (100%)"] += 1
               elif pct >= 75:
@@ -157,16 +175,7 @@ jobs:
 
               filled = round(pct / 10)
               bar = "🟩" * filled + "⬜" * (10 - filled)
-              rows.append((
-                  pct,
-                  issue["name"],
-                  issue["author"],
-                  issue["state"],
-                  f"{issue['checked']}/{issue['total_checks']}",
-                  f"{answered_q}/{denominator}",
-                  bar,
-                  issue["url"],
-              ))
+              rows.append((pct, name, author, state, chk, ans, bar, link))
 
           rows.sort(key=lambda r: (-r[0], r[1].lower()))
           now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
@@ -175,7 +184,7 @@ jobs:
           out = [
               "# Git & GitHub Workshop — Live Progress Dashboard",
               "",
-              f"**Last updated:** {now} | **Total Submissions:** {len(rows)} | **Class Average:** {avg}%",
+              f"**Last updated:** {now} | **Total Students:** {len(rows)} | **Class Average:** {avg}%",
               "",
           ]
 
