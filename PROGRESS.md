@@ -1,6 +1,6 @@
 # Git & GitHub Workshop — Live Progress Dashboard
 
-**Last updated:** 2026-12-02 22:12 UTC | **Total Students:** 26 | **Class Average:** 94%
+**Last updated:** 2026-12-02 22:58 UTC | **Total Students:** 26 | **Class Average:** 94%
 
 ```mermaid
 pie showData
@@ -31,7 +31,7 @@ pie showData
 | Sanie Youssef | @Youss30 | Open | 7/7 | 27/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **100%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/41) |
 | Taha Ouhabi | @TahaOuhabi | Open | 7/7 | 27/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **100%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/35) |
 | Yassir Sbai | @amazingpnt | Open | 7/7 | 27/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **100%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/22) |
-| Malak oubaha | @malakoub1 | Open | 7/7 | 26/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **96%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/11) |
+| Malak oubaha | @malakoub1 | Closed | 7/7 | 26/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **96%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/11) |
 | aziz outemou | @astucexpert | Closed | 7/7 | 25/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ | **93%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/39) |
 | Taleb Mouhamed | @MouhaameddT | Open | 7/7 | 25/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ | **93%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/37) |
 | saad ait mansour | @SaadAitMansour | Open | 7/7 | 23/27 | 🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜ | **85%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/28) |
