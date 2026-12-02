@@ -142,6 +142,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git reset --mixed origin/main
           git add PROGRESS.md
           git diff --staged --quiet || git commit -m "Update live workshop progress dashboard"
           git push
