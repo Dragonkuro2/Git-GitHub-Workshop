@@ -2,7 +2,7 @@ name: Update Workshop Progress Dashboard
 
 on:
   issues:
-    types: [opened, edited, deleted, closed, reopened]
+    types: [opened, edited, deleted, closed, reopened, labeled, unlabeled]
   workflow_dispatch:
 
 concurrency:
@@ -27,6 +27,7 @@ jobs:
         run: |
           python3 - << 'EOF'
           import json, os, re, urllib.request
+          from collections import Counter
           from datetime import datetime, timezone
 
           repo = os.environ["REPO"]
@@ -37,19 +38,71 @@ jobs:
               "User-Agent": "workshop-progress-bot",
           }
 
+          skip_labels = {"ignore", "duplicate", "invalid"}
           issues = []
           page = 1
           while True:
-              url = f"https://api.github.com/repos/{repo}/issues?state=open&per_page=100&page={page}"
+              url = f"https://api.github.com/repos/{repo}/issues?state=all&per_page=100&page={page}"
               req = urllib.request.Request(url, headers=headers)
-              with urllib.request.urlopen(req) as resp:
+              with urllib.request.urlopen(req, timeout=30) as resp:
                   batch = json.loads(resp.read().decode("utf-8"))
               if not batch:
                   break
-              issues.extend(i for i in batch if "pull_request" not in i)
+              for issue in batch:
+                  if "pull_request" in issue:
+                      continue
+                  labels = {label["name"].lower() for label in issue.get("labels", [])}
+                  if not labels.intersection(skip_labels):
+                      issues.append(issue)
               if len(batch) < 100:
                   break
               page += 1
+
+          parsed = []
+          for issue in issues:
+              body = (issue.get("body") or "").replace("\r\n", "\n")
+              sections = re.split(r"(?m)^###\s+", body)
+
+              name = issue["title"].replace(" - Git Workshop", "").strip()
+              for section in sections[1:]:
+                  lines = section.splitlines()
+                  if lines and lines[0].strip() == "Full Name":
+                      content = "\n".join(lines[1:]).strip()
+                      if content and content != "_No response_":
+                          name = content.splitlines()[0].strip()
+                      break
+
+              total_q = 0
+              answered_q = 0
+              for section in sections[1:]:
+                  lines = section.splitlines()
+                  if not lines:
+                      continue
+                  heading = lines[0].strip()
+                  if heading.startswith("[Ex ") or heading.startswith("[Final]"):
+                      content = "\n".join(lines[1:]).strip()
+                      total_q += 1
+                      cleaned = re.sub(r"```[^\n]*", "", content).strip()
+                      if cleaned and cleaned != "_No response_":
+                          answered_q += 1
+
+              checked = len(re.findall(r"(?m)^-\s+\[[xX]\]", body))
+              unchecked = len(re.findall(r"(?m)^-\s+\[\s\]", body))
+              parsed.append({
+                  "name": name,
+                  "author": (issue.get("user") or {}).get("login", "unknown"),
+                  "state": issue.get("state", "open").capitalize(),
+                  "total_q": total_q,
+                  "answered_q": answered_q,
+                  "checked": checked,
+                  "total_checks": checked + unchecked,
+                  "url": issue["html_url"],
+              })
+
+          question_counts = Counter(
+              issue["total_q"] for issue in parsed if issue["total_q"] > 0
+          )
+          expected_q = question_counts.most_common(1)[0][0] if question_counts else 0
 
           rows = []
           buckets = {
@@ -59,37 +112,29 @@ jobs:
               "Just Started (0-24%)": 0,
           }
 
-          for issue in issues:
-              body = issue.get("body") or ""
-              sections = re.split(r"(?m)^###\s+", body)
+          for issue in parsed:
+              denominator = (
+                  max(expected_q, issue["total_q"])
+                  if expected_q > 0
+                  else issue["total_q"]
+              )
+              answered_q = min(issue["answered_q"], denominator) if denominator else 0
 
-              name = issue["title"].replace(" - Git Workshop", "").strip()
-              total_q = 0
-              answered_q = 0
-
-              for sec in sections[1:]:
-                  lines = sec.splitlines()
-                  if not lines:
-                      continue
-                  heading = lines[0].strip()
-                  content = "\n".join(lines[1:]).strip()
-
-                  if heading == "Full Name" and content and content != "_No response_":
-                      name = content.splitlines()[0].strip()
-                  elif heading.startswith("[Ex ") or heading.startswith("[Final]"):
-                      total_q += 1
-                      cleaned = re.sub(r"```[a-zA-Z]*", "", content).strip()
-                      if cleaned and cleaned != "_No response_":
-                          answered_q += 1
-
-              checked = len(re.findall(r"(?m)^-\s+\[[xX]\]", body))
-              unchecked = len(re.findall(r"(?m)^-\s+\[\s\]", body))
-              total_checks = checked + unchecked
-
-              if total_q > 0:
-                  pct = round((answered_q / total_q) * 100)
-              elif total_checks > 0:
-                  pct = round((checked / total_checks) * 100)
+              if denominator > 0:
+                  pct = (
+                      100
+                      if answered_q >= denominator
+                      else min(99, round((answered_q / denominator) * 100))
+                  )
+              elif issue["total_checks"] > 0:
+                  pct = (
+                      100
+                      if issue["checked"] >= issue["total_checks"]
+                      else min(
+                          99,
+                          round((issue["checked"] / issue["total_checks"]) * 100),
+                      )
+                  )
               else:
                   pct = 0
 
@@ -104,7 +149,16 @@ jobs:
 
               filled = round(pct / 10)
               bar = "🟩" * filled + "⬜" * (10 - filled)
-              rows.append((pct, name, f"{checked}/{total_checks}", f"{answered_q}/{total_q}", bar, issue["html_url"]))
+              rows.append((
+                  pct,
+                  issue["name"],
+                  issue["author"],
+                  issue["state"],
+                  f"{issue['checked']}/{issue['total_checks']}",
+                  f"{answered_q}/{denominator}",
+                  bar,
+                  issue["url"],
+              ))
 
           rows.sort(key=lambda r: (-r[0], r[1].lower()))
           now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
@@ -113,7 +167,7 @@ jobs:
           out = [
               "# Git & GitHub Workshop — Live Progress Dashboard",
               "",
-              f"**Last updated:** {now} | **Total Students:** {len(rows)} | **Class Average:** {avg}%",
+              f"**Last updated:** {now} | **Total Submissions:** {len(rows)} | **Class Average:** {avg}%",
               "",
           ]
 
@@ -126,15 +180,15 @@ jobs:
                       out.append(f'    "{label}" : {count}')
               out.append("```")
               out.append("")
-              out.append("| Student | Exercises Checked | Questions Answered | Progress | % | Submission |")
-              out.append("|---|---:|---:|---|---:|---|")
-              for pct, name, chk, ans, bar, link in rows:
-                  safe_name = name.replace("|", "-")
-                  out.append(f"| {safe_name} | {chk} | {ans} | {bar} | **{pct}%** | [View Issue]({link}) |")
+              out.append("| Student | GitHub | Status | Exercises Checked | Questions Answered | Progress | % | Submission |")
+              out.append("|---|---|---|---:|---:|---|---:|---|")
+              for pct, name, author, state, chk, ans, bar, link in rows:
+                  safe_name = name.replace("|", "-").replace("[", "(").replace("]", ")")
+                  out.append(f"| {safe_name} | @{author} | {state} | {chk} | {ans} | {bar} | **{pct}%** | [View Issue]({link}) |")
           else:
               out.append("_No student submissions yet._")
 
-          with open("PROGRESS.md", "w", encoding="utf-8") as f:
+          with open("/tmp/PROGRESS.md", "w", encoding="utf-8") as f:
               f.write("\n".join(out) + "\n")
           EOF
 
@@ -142,8 +196,27 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git fetch origin main
-          git reset --mixed origin/main
-          git add PROGRESS.md
-          git diff --staged --quiet || git commit -m "Update live workshop progress dashboard"
-          git push
+
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            cp /tmp/PROGRESS.md PROGRESS.md
+            git add PROGRESS.md
+
+            if git diff --staged --quiet; then
+              echo "No changes to commit."
+              exit 0
+            fi
+
+            git commit -m "Update live workshop progress dashboard"
+            if git push origin main; then
+              echo "Dashboard updated successfully."
+              exit 0
+            fi
+
+            echo "Push rejected (attempt $i/5), retrying..."
+            sleep 3
+          done
+
+          echo "Failed to push after 5 attempts."
+          exit 1
