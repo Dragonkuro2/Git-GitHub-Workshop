@@ -1,11 +1,11 @@
 # Git & GitHub Workshop — Live Progress Dashboard
 
-**Last updated:** 2026-12-02 19:11 UTC | **Total Submissions:** 23 | **Class Average:** 72%
+**Last updated:** 2026-12-02 19:12 UTC | **Total Submissions:** 25 | **Class Average:** 74%
 
 ```mermaid
 pie showData
     title Class Completion Distribution
-    "Completed (100%)" : 13
+    "Completed (100%)" : 15
     "Almost Done (75-99%)" : 3
     "In Progress (25-74%)" : 2
     "Just Started (0-24%)" : 5
@@ -14,6 +14,8 @@ pie showData
 | Student | GitHub | Status | Exercises Checked | Questions Answered | Progress | % | Submission |
 |---|---|---|---:|---:|---|---:|---|
 | aymen ouarrak | @aymenzrahex | Open | 7/7 | 27/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **100%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/24) |
+| Ayoub eddahil | @Ayoubeddahil | Closed | 7/7 | 27/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **100%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/36) |
+| Ayoub Eddahil | @Ayoubeddahil | Open | 7/7 | 27/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **100%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/33) |
 | chaimae agga | @chaimaeagga | Open | 7/7 | 27/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **100%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/23) |
 | chaimae agga | @chaimaeagga | Closed | 7/7 | 27/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **100%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/21) |
 | EL HASSANI MARIAM | @Mariam-elhassani | Open | 7/7 | 27/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **100%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/26) |
