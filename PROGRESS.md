@@ -1,17 +1,20 @@
 # Git & GitHub Workshop — Live Progress Dashboard
 
-**Last updated:** 2026-12-02 12:29 UTC | **Total Students:** 7 | **Class Average:** 15%
+**Last updated:** 2026-12-02 12:34 UTC | **Total Students:** 9 | **Class Average:** 18%
 
 ```mermaid
 pie showData
     title Class Completion Distribution
     "Almost Done (75-99%)" : 1
-    "Just Started (0-24%)" : 6
+    "In Progress (25-74%)" : 1
+    "Just Started (0-24%)" : 7
 ```
 
 | Student | Exercises Checked | Questions Answered | Progress | % | Submission |
 |---|---:|---:|---|---:|---|
 | Malak oubaha | 7/7 | 26/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **96%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/11) |
+| Taha Ouhabi | 2/7 | 9/27 | 🟩🟩🟩⬜⬜⬜⬜⬜⬜⬜ | **33%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/14) |
+| el kafaf walid | 1/7 | 6/27 | 🟩🟩⬜⬜⬜⬜⬜⬜⬜⬜ | **22%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/13) |
 | Houda AGOURRAM | 1/7 | 3/27 | 🟩⬜⬜⬜⬜⬜⬜⬜⬜⬜ | **11%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/9) |
 | Cheikh Diouf | 4/7 | 0/27 | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ | **0%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/8) |
 | IMANE SAADI | 4/7 | 0/27 | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ | **0%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/12) |
