@@ -1,11 +1,11 @@
 # Git & GitHub Workshop — Live Progress Dashboard
 
-**Last updated:** 2026-12-02 21:39 UTC | **Total Students:** 25 | **Class Average:** 90%
+**Last updated:** 2026-12-02 21:59 UTC | **Total Students:** 26 | **Class Average:** 91%
 
 ```mermaid
 pie showData
     title Class Completion Distribution
-    "Completed (100%)" : 17
+    "Completed (100%)" : 18
     "Almost Done (75-99%)" : 6
     "Just Started (0-24%)" : 2
 ```
@@ -18,6 +18,7 @@ pie showData
 | chaimae agga | @chaimaeagga | Open | 7/7 | 27/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **100%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/23) |
 | Cheikh Diouf | @Diouf02 | Open | 7/7 | 27/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **100%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/40) |
 | EL HASSANI MARIAM | @Mariam-elhassani | Open | 7/7 | 27/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **100%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/26) |
+| Fatima Zahrae El kostit | @zohraefatima70-ctrl | Open | 4/7 | 27/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **100%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/42) |
 | Hiba Yakoubi | @hibayakoubi0 | Open | 7/7 | 27/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **100%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/18) |
 | HOUDA AGOURRAM | @Houdaagourram | Open | 7/7 | 27/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **100%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/32) |
 | IMANE saadi | @imanesaadi941-hash | Open | 7/7 | 27/27 | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | **100%** | [View Issue](https://github.com/Dragonkuro2/Git-GitHub-Workshop/issues/20) |
